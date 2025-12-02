@@ -7,10 +7,10 @@ public abstract class Student {
     private String email;
     private String phone;
     private String status;
-    private static int studentCounter = 0; // ✅ Start from 0
+    private static int studentCounter = 0;
 
     public Student(String name, int age, String email, String phone) {
-        this.studentId = String.format("STU%03d", ++studentCounter); // ✅ Format with leading zeros
+        this.studentId = String.format("STU%03d", ++studentCounter);
         this.name = name;
         this.age = age;
         this.email = email;

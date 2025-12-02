@@ -235,7 +235,7 @@ public class Main {
                         if (g != null) totalGrades++;
                     }
 
-                    // If no grades recorded
+
                     if (totalGrades == 0) {
                         System.out.println("\nStudent: " + id + " - " + s.getName());
                         System.out.println("Type: " + s.getStudentType());
