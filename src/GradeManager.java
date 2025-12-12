@@ -1,5 +1,7 @@
 
 import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.List;
 
 public class GradeManager {
     private Grade[] grades = new Grade[200];
@@ -52,16 +54,24 @@ public class GradeManager {
 
     public int getGradeCount() { return gradeCount; }
 
+    // <-- REPLACE THIS METHOD
     public Grade[] getGradesForStudent(String id) {
-        return new Grade[0];
+        List<Grade> result = new ArrayList<>();
+        for (int i = 0; i < gradeCount; i++) {
+            Grade g = grades[i];
+            if (g != null && g.getStudentId().equals(id)) {
+                result.add(g);
+            }
+        }
+        return result.toArray(new Grade[0]);
     }
-
 
     public boolean checkPassingAllCoreSubjects(String studentId, double passingGrade) {
         boolean allPassed = true;
         for (int i = 0; i < gradeCount; i++) {
             Grade g = grades[i];
-            if (g != null && g.getStudentId().equals(studentId) && g.getSubject().getSubjectType().equals("Core")) {
+            if (g != null && g.getStudentId().equals(studentId) &&
+                    g.getSubject().getSubjectType().equals("Core")) {
                 if (g.getGrade() < passingGrade) {
                     allPassed = false;
                     break;
@@ -70,6 +80,4 @@ public class GradeManager {
         }
         return allPassed;
     }
-
-
 }

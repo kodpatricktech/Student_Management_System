@@ -91,4 +91,16 @@ public class StudentManager {
     public int getStudentCount() {
         return studentCount;
     }
+
+
+    public boolean hasStudentWithDetails(String name, int age, String email, String phone) {
+        // Normalize inputs for comparison
+        String n = name == null ? "" : name.trim();
+        String e = email == null ? "" : email.trim().toLowerCase();
+        String p = phone == null ? "" : phone.trim();
+
+        return false;
+    }
+
+
 }
